@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/games.css">
+</head>
+<body data-page="home">
+<main class="page stack">
+  <section style="padding:2rem 0 1rem">
+    <h1 class="pop">Four crazy games.<br>One crazy world.</h1>
+    <p style="font-size:1.2rem">Race through traffic, copy the dance, beat the clock and take down the arena bot. Earn XP, unlock achievements and climb the leaderboard.</p>
+    <div class="row">
+      <a class="btn" href="/games.html">Play now</a>
+      <a class="btn ghost" href="/register.html">Create account</a>
+    </div>
+  </section>
+  <section class="grid cols-4" aria-label="Games">
+    <a class="card game-card" href="/games/crazy-race.html"><span class="emoji float">🏎️</span><h3>Crazy Race</h3><p>Dodge crates, grab coins.</p></a>
+    <a class="card game-card" href="/games/dance-madness.html"><span class="emoji wobble">🕺</span><h3>Dance Madness</h3><p>Copy the moves.</p></a>
+    <a class="card game-card" href="/games/crazy-challenges.html"><span class="emoji pulse">🤪</span><h3>Crazy Challenges</h3><p>Puzzles against the clock.</p></a>
+    <a class="card game-card" href="/games/battle-arena.html"><span class="emoji float">⚔️</span><h3>Battle Arena</h3><p>Out-think the bot.</p></a>
+  </section>
+  <section class="card">
+    <h2>Pick your world</h2>
+    <p class="muted">Five themes with their own animated backgrounds. Open the 🎨 menu in the top bar to switch any time.</p>
+    <div class="row" id="theme-chips"></div>
+  </section>
+</main>
+<script src="/js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const wrap = document.getElementById("theme-chips");
+    CV.themes.forEach((t) => {
+      const b = document.createElement("button");
+      b.className = "btn ghost"; b.textContent = `${t.emoji} ${t.name}`;
+      b.onclick = () => { localStorage.setItem("cv-theme-chosen", "1"); CV.setTheme(t.id); };
+      wrap.appendChild(b);
+    });
+  });
+</script>
+</body>
+</html>

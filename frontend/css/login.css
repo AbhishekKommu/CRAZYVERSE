@@ -1,0 +1,5 @@
+.auth-wrap { min-height: calc(100vh - 140px); display: grid; place-items: center; }
+.auth-card { width: min(440px, 100%); padding: 2rem; }
+.auth-card h1 { font-size: 2rem; }
+.auth-card .switch { margin-top: 1.2rem; }
+.auth-mascot { font-size: 3.4rem; display: block; margin-bottom: 0.4rem; }

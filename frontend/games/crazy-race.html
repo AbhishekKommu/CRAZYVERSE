@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crazy Race | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/games.css">
+  <link rel="stylesheet" href="/css/racing.css">
+</head>
+<body data-page="games">
+<main class="page stack">
+  <h1>Crazy Race</h1>
+  <div class="race-layout">
+    <div>
+      <div class="hud" style="margin-bottom:.8rem">
+        <span class="pill">Score <b id="hud-score">0</b></span>
+        <span class="pill">Coins <b id="hud-coins">0</b></span>
+        <span class="pill">Speed <b id="hud-speed">28</b></span>
+      </div>
+      <div class="stage">
+        <canvas id="race-canvas" width="480" height="720" aria-label="Crazy Race game board"></canvas>
+        <div class="overlay" id="race-overlay">
+          <h2 id="overlay-title">Ready to race?</h2>
+          <p id="overlay-text">Switch lanes with the arrow keys, A and D, or swipe. Cones and crates end the run. Coins add 25 points.</p>
+          <button class="btn" id="start-btn">Start race</button>
+        </div>
+      </div>
+      <div class="touch-controls">
+        <button class="arrow-btn" data-move="-1" aria-label="Move left">⬅️</button>
+        <button class="arrow-btn" data-move="1" aria-label="Move right">➡️</button>
+      </div>
+    </div>
+    <aside class="card room-panel" aria-label="Multiplayer room">
+      <h2>Race with friends</h2>
+      <div id="room-idle">
+        <p class="muted">Create a room and share the 4-letter code, or join a friend's room.</p>
+        <div class="row"><button class="btn alt" id="room-create">Create room</button></div>
+        <div class="row">
+          <input id="room-code-input" type="text" maxlength="4" placeholder="CODE" aria-label="Room code" style="width:110px;text-transform:uppercase">
+          <button class="btn ghost" id="room-join">Join</button>
+        </div>
+      </div>
+      <div id="room-live" hidden>
+        <div class="muted">Room code</div>
+        <div class="room-code" id="room-code">----</div>
+        <p id="room-status" class="muted"></p>
+        <div class="row">
+          <button class="btn" id="room-start">Start race</button>
+          <button class="btn ghost sm" id="room-leave">Leave</button>
+        </div>
+        <div class="row">
+          <button class="btn ghost sm" data-emote="🔥" aria-label="Send fire">🔥</button>
+          <button class="btn ghost sm" data-emote="😂" aria-label="Send laugh">😂</button>
+          <button class="btn ghost sm" data-emote="💥" aria-label="Send boom">💥</button>
+        </div>
+        <ul class="players-list" id="room-players"></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="/js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/js/multiplayer/socket.js"></script>
+<script src="/js/multiplayer/players.js"></script>
+<script src="/js/multiplayer/room.js"></script>
+<script src="/js/racing/controls.js"></script>
+<script src="/js/racing/player.js"></script>
+<script src="/js/racing/obstacles.js"></script>
+<script src="/js/racing/collision.js"></script>
+<script src="/js/racing/scoring.js"></script>
+<script src="/js/racing/game.js"></script>
+</body>
+</html>

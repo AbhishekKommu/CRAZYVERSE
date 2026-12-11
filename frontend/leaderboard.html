@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/leaderboard.css">
+</head>
+<body data-page="leaderboard">
+<main class="page">
+  <h1>Leaderboard</h1>
+  <div class="tabs" id="lb-tabs" role="tablist" aria-label="Choose a board"></div>
+  <div class="card" style="overflow-x:auto">
+    <table class="table">
+      <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Score</th></tr></thead>
+      <tbody id="lb-body"></tbody>
+    </table>
+  </div>
+</main>
+<script src="/js/main.js"></script>
+<script src="/js/leaderboard.js"></script>
+</body>
+</html>

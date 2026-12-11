@@ -1,0 +1,33 @@
+/* Game library cards + in-game shell shared by every game page */
+.game-card { display: flex; flex-direction: column; gap: 0.6rem; text-decoration: none; color: inherit; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.game-card:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: var(--glow); }
+.game-card .emoji { font-size: 3.4rem; }
+.game-card p { margin: 0; color: var(--muted); flex: 1; }
+
+.game-shell { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.hud { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+.hud .pill { padding: 0.4rem 1rem; border-radius: 999px; background: var(--surface-strong); border: 1px solid var(--border); font-weight: 800; }
+.hud .pill b { color: var(--accent3); font-family: var(--font-display); font-weight: 400; }
+.stage { position: relative; width: min(100%, 520px); }
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+  text-align: center; padding: 1.5rem; border-radius: var(--radius); background: rgba(8, 4, 24, 0.72); backdrop-filter: blur(4px);
+}
+.overlay.hidden { display: none; }
+.overlay h2 { margin: 0; }
+.overlay p { margin: 0; }
+
+.arrow-btn {
+  width: 76px; height: 76px; border-radius: 20px; border: 2px solid var(--border); background: var(--surface-strong); color: var(--text);
+  font-size: 2.2rem; cursor: pointer; transition: transform 0.1s ease, background 0.1s ease;
+}
+.arrow-btn:active, .arrow-btn.lit { background: var(--accent); color: var(--ink-on-accent); transform: scale(1.12); box-shadow: var(--glow); }
+.option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; }
+.option-grid .btn { padding: 1rem; font-size: 1.1rem; }
+.fighter { font-size: 4.5rem; transition: transform 0.2s ease; }
+.fighter.hit { animation: shake 0.45s ease; }
+.fighter.attack-anim { transform: translateX(24px) scale(1.15); }
+.hp { width: 100%; }
+.hp .bar > i { background: linear-gradient(90deg, #ff5d5d, var(--accent3)); }
+.log { min-height: 5.5em; width: 100%; font-weight: 700; color: var(--muted); }
+.log p { margin: 0 0 0.2em; }

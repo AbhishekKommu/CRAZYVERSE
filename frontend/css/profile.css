@@ -1,0 +1,8 @@
+.avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 0.6rem; }
+.avatar-grid button { font-size: 2rem; padding: 0.5rem; border-radius: var(--radius-sm); border: 2px solid var(--border); background: var(--surface); cursor: pointer; }
+.avatar-grid button[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-strong); box-shadow: var(--glow); }
+.theme-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; }
+.swatch { padding: 0.9rem; border-radius: var(--radius-sm); border: 2px solid var(--border); color: #fff; font: inherit; font-weight: 800; cursor: pointer; text-align: left; }
+.swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35); }
+.profile-head { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.profile-head .avatar { font-size: 4.5rem; }

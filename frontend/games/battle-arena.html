@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battle Arena | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/games.css">
+</head>
+<body data-page="games">
+<main class="page stack game-shell">
+  <h1>Battle Arena</h1>
+  <div class="stage card">
+    <div class="grid cols-2" style="align-items:end;text-align:center">
+      <div><div class="fighter" id="you" aria-hidden="true">🦊</div><strong>You</strong>
+        <div class="hp"><div class="bar"><i id="hp-you" style="width:100%"></i></div><small id="hp-you-t">100 HP</small></div>
+        <div id="en-you" aria-label="Your energy">·</div></div>
+      <div><div class="fighter" id="bot" aria-hidden="true">🤖</div><strong>Arena Bot</strong>
+        <div class="hp"><div class="bar"><i id="hp-bot" style="width:100%"></i></div><small id="hp-bot-t">100 HP</small></div>
+        <div id="en-bot" aria-label="Bot energy">·</div></div>
+    </div>
+    <div class="log" id="log" aria-live="polite" style="margin-top:1rem"><p>Pick a move. Charge three times to unlock Special.</p></div>
+    <div class="row" id="moves" style="justify-content:center">
+      <button class="btn" data-move="attack">⚔️ Attack</button>
+      <button class="btn alt" data-move="defend">🛡️ Defend</button>
+      <button class="btn ghost" data-move="charge">🔋 Charge</button>
+      <button class="btn ghost" data-move="special" id="special" disabled>💥 Special</button>
+    </div>
+    <div class="overlay hidden" id="end">
+      <h2 id="end-title"></h2><p id="end-text"></p>
+      <button class="btn" id="again">Fight again</button>
+    </div>
+  </div>
+</main>
+<script src="/js/main.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let state = null, cost = 3, busy = false;
+
+  function paint() {
+    $("hp-you").style.width = state.player_hp + "%"; $("hp-bot").style.width = state.bot_hp + "%";
+    $("hp-you-t").textContent = state.player_hp + " HP"; $("hp-bot-t").textContent = state.bot_hp + " HP";
+    $("en-you").textContent = "⚡".repeat(state.player_energy) || "·";
+    $("en-bot").textContent = "⚡".repeat(state.bot_energy) || "·";
+    $("special").disabled = state.player_energy < cost;
+  }
+  async function newFight() {
+    const d = await CV.api("/games/battle-arena/new"); state = d.state; cost = d.special_cost;
+    $("end").classList.add("hidden"); $("log").innerHTML = "<p>A new challenger appears. Pick a move.</p>"; paint(); busy = false;
+  }
+  async function play(move) {
+    if (busy) return; busy = true;
+    const r = await CV.api("/games/battle-arena/turn", { method: "POST", body: { state, move } });
+    state = r.state;
+    $("log").innerHTML = r.log.map((l) => `<p>${l}</p>`).join("");
+    if (r.log.some((l) => l.startsWith("Bot used"))) { $("you").classList.add("hit"); setTimeout(() => $("you").classList.remove("hit"), 450); }
+    if (r.log.some((l) => l.startsWith("You used"))) { $("bot").classList.add("hit"); setTimeout(() => $("bot").classList.remove("hit"), 450); }
+    paint();
+    if (r.winner) return finish(r);
+    busy = false;
+  }
+  async function finish(r) {
+    const win = r.winner === "player";
+    $("end-title").textContent = win ? "Victory!" : r.winner === "draw" ? "Draw!" : "Defeated";
+    $("end-text").textContent = win ? `You win with ${state.player_hp} HP left. Score ${r.score}.` : "Heal up and try again.";
+    $("end").classList.remove("hidden");
+    if (win) await CV.submitScore("battle-arena", r.score);
+  }
+  $("moves").addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b && !b.disabled) play(b.dataset.move); });
+  $("again").addEventListener("click", newFight);
+  newFight();
+})();
+</script>
+</body>
+</html>

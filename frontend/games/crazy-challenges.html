@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crazy Challenges | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/games.css">
+</head>
+<body data-page="games">
+<main class="page stack game-shell">
+  <h1>Crazy Challenges</h1>
+  <div class="hud">
+    <span class="pill">Time <b id="time">60</b></span>
+    <span class="pill">Score <b id="score">0</b></span>
+    <span class="pill">Lives <b id="lives">3</b></span>
+  </div>
+  <div class="stage">
+    <div class="card" style="min-height:300px;display:flex;flex-direction:column;gap:1.2rem;justify-content:center">
+      <h2 id="prompt" style="text-align:center;font-size:1.5rem">Ready for sixty seconds of chaos?</h2>
+      <div class="option-grid" id="options"></div>
+    </div>
+    <div class="overlay" id="overlay">
+      <h2 id="o-title">Crazy Challenges</h2>
+      <p id="o-text">Answer fast for bonus points. Three wrong answers end the run.</p>
+      <button class="btn" id="start">Start</button>
+    </div>
+  </div>
+</main>
+<script src="/js/main.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let score = 0, lives = 3, time = 60, token = null, timer = null, shownAt = 0, running = false, busy = false;
+
+  function hud() { $("time").textContent = time; $("score").textContent = score; $("lives").textContent = "❤️".repeat(lives) || "0"; }
+
+  async function next() {
+    busy = true;
+    const ch = await CV.api("/games/crazy-challenges/challenge");
+    token = ch.token; shownAt = Date.now();
+    $("prompt").textContent = ch.prompt;
+    $("options").innerHTML = ch.options.map((o) => `<button class="btn ghost" data-a="${o.replace(/"/g, "&quot;")}">${o}</button>`).join("");
+    busy = false;
+  }
+
+  async function answer(a) {
+    if (!running || busy) return;
+    busy = true;
+    const { correct } = await CV.api("/games/crazy-challenges/answer", { method: "POST", body: { token, answer: a } });
+    if (correct) {
+      const secs = (Date.now() - shownAt) / 1000;
+      score += 100 + Math.max(0, Math.round((5 - secs) * 10));
+    } else {
+      lives--; $("options").classList.add("shake");
+      setTimeout(() => $("options").classList.remove("shake"), 450);
+    }
+    hud();
+    if (lives <= 0) return finish("Out of lives!");
+    next();
+  }
+
+  async function finish(reason) {
+    if (!running) return;
+    running = false; clearInterval(timer);
+    $("o-title").textContent = reason; $("o-text").textContent = `Final score: ${score}`;
+    $("start").textContent = "Play again"; $("overlay").classList.remove("hidden");
+    await CV.submitScore("crazy-challenges", score);
+  }
+
+  $("options").addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b) answer(b.dataset.a); });
+  $("start").addEventListener("click", () => {
+    score = 0; lives = 3; time = 60; running = true; hud();
+    $("overlay").classList.add("hidden");
+    next();
+    timer = setInterval(() => { time--; hud(); if (time <= 0) finish("Time's up!"); }, 1000);
+  });
+})();
+</script>
+</body>
+</html>

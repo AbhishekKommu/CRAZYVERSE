@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dance Madness | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/games.css">
+</head>
+<body data-page="games">
+<main class="page stack game-shell">
+  <h1>Dance Madness</h1>
+  <div class="hud">
+    <span class="pill">Level <b id="lvl">1</b></span>
+    <span class="pill">Score <b id="score">0</b></span>
+    <span class="pill">Streak <b id="streak">0</b></span>
+  </div>
+  <div class="stage card" style="text-align:center">
+    <div id="dancer" class="fighter float" aria-hidden="true">🕺</div>
+    <p id="msg" class="muted" style="margin:.4rem auto 1rem">Press start, watch the arrows, then repeat them.</p>
+    <div class="row" style="justify-content:center;gap:.8rem" id="pad">
+      <button class="arrow-btn" data-dir="left" aria-label="Left">⬅️</button>
+      <button class="arrow-btn" data-dir="up" aria-label="Up">⬆️</button>
+      <button class="arrow-btn" data-dir="down" aria-label="Down">⬇️</button>
+      <button class="arrow-btn" data-dir="right" aria-label="Right">➡️</button>
+    </div>
+    <div style="margin-top:1.2rem"><button class="btn" id="start">Start dancing</button></div>
+  </div>
+</main>
+<script src="/js/main.js"></script>
+<script>
+(function () {
+  const keys = { ArrowLeft: "left", ArrowUp: "up", ArrowDown: "down", ArrowRight: "right" };
+  const pad = {}; document.querySelectorAll("[data-dir]").forEach((b) => (pad[b.dataset.dir] = b));
+  const $ = (id) => document.getElementById(id);
+  let level = 1, score = 0, streak = 0, seq = [], pos = 0, accepting = false;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function hud() { $("lvl").textContent = level; $("score").textContent = score; $("streak").textContent = streak; }
+  async function flash(dir, ms) { pad[dir].classList.add("lit"); await wait(ms); pad[dir].classList.remove("lit"); await wait(140); }
+
+  async function round() {
+    accepting = false; pos = 0;
+    $("msg").textContent = `Level ${level}: watch closely…`;
+    const data = await CV.api("/games/dance-madness/sequence?level=" + level);
+    seq = data.sequence;
+    await wait(500);
+    const speed = Math.max(180, 420 - level * 18);
+    for (const d of seq) await flash(d, speed);
+    $("msg").textContent = "Your turn!"; accepting = true;
+  }
+
+  async function press(dir) {
+    if (!accepting) return;
+    pad[dir].classList.add("lit"); setTimeout(() => pad[dir].classList.remove("lit"), 160);
+    if (dir !== seq[pos]) return gameOver();
+    pos++; streak++;
+    score += 10 + Math.min(streak, 30); hud();
+    if (pos === seq.length) {
+      accepting = false; score += level * 50; level++; hud();
+      $("dancer").classList.add("pulse"); $("msg").textContent = "Perfect! Next level…";
+      await wait(900); $("dancer").classList.remove("pulse");
+      round();
+    }
+  }
+
+  async function gameOver() {
+    accepting = false;
+    $("dancer").classList.add("shake"); setTimeout(() => $("dancer").classList.remove("shake"), 450);
+    $("msg").textContent = `Missed the beat! Final score ${score}.`;
+    $("start").hidden = false; $("start").textContent = "Dance again";
+    await CV.submitScore("dance-madness", score);
+  }
+
+  Object.entries(pad).forEach(([d, b]) => b.addEventListener("click", () => press(d)));
+  window.addEventListener("keydown", (e) => { if (keys[e.key]) { e.preventDefault(); press(keys[e.key]); } });
+  $("start").addEventListener("click", () => {
+    level = 1; score = 0; streak = 0; hud(); $("start").hidden = true; round();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/games.css">
+</head>
+<body data-page="games">
+<main class="page stack">
+  <h1>Pick a game</h1>
+  <p class="muted">Every score you save earns XP and counts toward the leaderboard.</p>
+  <section class="grid cols-2" id="game-grid"><p class="muted">Loading games…</p></section>
+</main>
+<script src="/js/main.js"></script>
+<script src="/js/games.js"></script>
+</body>
+</html>

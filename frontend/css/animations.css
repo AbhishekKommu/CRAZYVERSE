@@ -1,0 +1,27 @@
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vmax, 4vmax) scale(1.18); } }
+@keyframes sway { from { transform: rotate(-12deg) translate(0, 0); } to { transform: rotate(14deg) translate(4vmax, -3vmax); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes gridmove { from { background-position: 0 0; } to { background-position: 0 64px; } }
+@keyframes waves { from { background-position: 0 0; } to { background-position: 200% 0; } }
+@keyframes twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.8) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+.float { animation: float 5s ease-in-out infinite; }
+.pulse { animation: pulse 1.2s ease-in-out infinite; }
+.wobble { animation: wobble 2.4s ease-in-out infinite; }
+.shake { animation: shake 0.45s ease; }
+.pop { animation: pop 0.35s ease both; }
+
+@keyframes lavapulse { from { opacity: 0.7; transform: scaleY(0.92); } to { opacity: 1; transform: scaleY(1.08); } }
+@keyframes embers { from { background-position: 0 0; } to { background-position: 60px -520px; } }
+@keyframes snowfall { from { background-position: 0 0; } to { background-position: 80px 340px; } }
+@keyframes codefall { from { mask-position: 0 0; } to { mask-position: 0 280px; } }
+@keyframes scan { from { background-position: 0 0; } to { background-position: 0 100px; } }
+@keyframes lightning { 0%, 86%, 100% { opacity: 0; } 87% { opacity: 0.85; } 88% { opacity: 0.1; } 90% { opacity: 0.7; } 93% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

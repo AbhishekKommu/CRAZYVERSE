@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | CRAZYVERSE</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("cv-theme") || "neon-night";</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body data-page="register">
+<main class="page auth-wrap">
+  <section class="card auth-card pop">
+    <span class="auth-mascot wobble" aria-hidden="true">🐼</span>
+    <h1>Join the verse</h1>
+    <form id="auth-form" data-mode="register" novalidate>
+      <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="20"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="6"></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%">Create account</button>
+    </form>
+    <p class="switch muted">Already playing? <a href="/login.html">Log in</a></p>
+  </section>
+</main>
+<script src="/js/main.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
